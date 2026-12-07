@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/office-js/custom-functions.schema.json",
+  "functions": [
+    {
+      "id": "CONTOURLOOKUP",
+      "name": "CONTOURLOOKUP",
+      "description": "Bilinear interpolation of a Z value at a requested X,Y coordinate using tabular XYZ data. Returns #N/A outside the data bounds or when a surrounding corner is missing.",
+      "helpUrl": "https://learn.microsoft.com/office/dev/add-ins/excel/custom-functions-overview",
+      "result": {
+        "type": "number",
+        "dimensionality": "scalar"
+      },
+      "parameters": [
+        {
+          "name": "Xq",
+          "description": "Requested X coordinate, e.g. engine speed in rpm.",
+          "type": "number",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "Yq",
+          "description": "Requested Y coordinate, e.g. engine torque in N\u00b7m.",
+          "type": "number",
+          "dimensionality": "scalar"
+        },
+        {
+          "name": "XRange",
+          "description": "Range containing X coordinates; same shape and number of cells as YRange and ZRange.",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "YRange",
+          "description": "Range containing Y coordinates; same shape and number of cells as XRange and ZRange.",
+          "type": "number",
+          "dimensionality": "matrix"
+        },
+        {
+          "name": "ZRange",
+          "description": "Range containing measured Z values, such as BSFC; same shape and number of cells as XRange and YRange.",
+          "type": "number",
+          "dimensionality": "matrix"
+        }
+      ]
+    }
+  ]
+}
